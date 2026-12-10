@@ -52,7 +52,7 @@
     <div class="doc-actions">
       <a class="btn pink" href="../video.html?ch=ch12">▶ 觀看本章互動影音</a>
       <button class="btn soft" id="markRead">✓ 標記本章已讀</button>
-      <button class="btn soft" onclick="window.print()">🖨 列印／存 PDF</button>
+      <button class="btn soft" id="printBtn">🖨 列印／存 PDF</button>
     </div>
     <details class="mini-toc" open><summary>📑 本章目錄</summary><ol><li><a href="#本章導讀附錄-A-後半段在管什麼">本章導讀：附錄 A 後半段在管什麼？</a></li><li><a href="#A.7-人工智慧系統之資料">A.7 人工智慧系統之資料</a></li><li><a href="#A.8-人工智慧系統之關注方資訊">A.8 人工智慧系統之關注方資訊</a></li><li><a href="#A.9-人工智慧系統之使用">A.9 人工智慧系統之使用</a></li><li><a href="#A.10-第三方與客戶之關係">A.10 第三方與客戶之關係</a></li><li><a href="#綜合案例一張表看懂-A.7A.10-在同一個-AI-系統的落地虛擬案例">綜合案例：一張表看懂 A.7–A.10 在同一個 AI 系統的落地（虛擬案例）</a></li><li><a href="#本章重點回顧">本章重點回顧</a></li><li><a href="#自我檢測">自我檢測</a></li></ol></details>
     
@@ -974,6 +974,11 @@
     if (p[id] && p[id].text) btn.textContent = "✓ 本章已讀完";
   }
   btn.onclick = function () { Progress.mark(id, "text"); refresh(); };
+  // 列印：嵌在其他網站時瀏覽器會擋列印，改在新分頁開啟本章並自動列印
+  document.getElementById("printBtn").onclick = function () {
+    if (window.COURSE_EMBEDDED) window.open(location.pathname + "#print", "_blank"); else window.print();
+  };
+  if (location.hash === "#print") window.addEventListener("load", function () { setTimeout(function () { window.print(); }, 400); });
   window.addEventListener("scroll", function () {
     if (window.innerHeight + window.scrollY >= document.body.scrollHeight - 300) { Progress.mark(id, "text"); refresh(); }
   }, { passive: true });

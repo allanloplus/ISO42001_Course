@@ -52,7 +52,7 @@
     <div class="doc-actions">
       <a class="btn pink" href="../video.html?ch=ch01">▶ 觀看本章互動影音</a>
       <button class="btn soft" id="markRead">✓ 標記本章已讀</button>
-      <button class="btn soft" onclick="window.print()">🖨 列印／存 PDF</button>
+      <button class="btn soft" id="printBtn">🖨 列印／存 PDF</button>
     </div>
     <details class="mini-toc" open><summary>📑 本章目錄</summary><ol><li><a href="#1.1-先看地圖ISOIEC-42001-的整體結構">1.1 先看地圖：ISO/IEC 42001 的整體結構</a></li><li><a href="#1.2-調和結構HS所有-ISO-管理系統的共同骨架">1.2 調和結構（HS）：所有 ISO 管理系統的共同骨架</a></li><li><a href="#1.3-ISOIEC-42001-與-ISOIEC-27001-結構比較">1.3 ISO/IEC 42001 與 ISO/IEC 27001 結構比較</a></li><li><a href="#1.4-條文-1適用範圍">1.4 條文 1：適用範圍</a></li><li><a href="#1.5-條文-2引用標準ISOIEC-229892022">1.5 條文 2：引用標準——ISO/IEC 22989:2022</a></li><li><a href="#1.6-條文-3用語及定義全部-26-個">1.6 條文 3：用語及定義（全部 26 個）</a></li><li><a href="#1.7-應shall宜should可maycan的差異與稽核意義">1.7 應（shall）／宜（should）／可（may/can）的差異與稽核意義</a></li><li><a href="#1.8-管理案例艾倫普拉斯科技的用語統一專案虛擬案例">1.8 管理案例：艾倫普拉斯科技的「用語統一」專案（虛擬案例）</a></li><li><a href="#本章重點回顧">本章重點回顧</a></li><li><a href="#自我檢測">自我檢測</a></li></ol></details>
     
@@ -909,6 +909,11 @@
     if (p[id] && p[id].text) btn.textContent = "✓ 本章已讀完";
   }
   btn.onclick = function () { Progress.mark(id, "text"); refresh(); };
+  // 列印：嵌在其他網站時瀏覽器會擋列印，改在新分頁開啟本章並自動列印
+  document.getElementById("printBtn").onclick = function () {
+    if (window.COURSE_EMBEDDED) window.open(location.pathname + "#print", "_blank"); else window.print();
+  };
+  if (location.hash === "#print") window.addEventListener("load", function () { setTimeout(function () { window.print(); }, 400); });
   window.addEventListener("scroll", function () {
     if (window.innerHeight + window.scrollY >= document.body.scrollHeight - 300) { Progress.mark(id, "text"); refresh(); }
   }, { passive: true });

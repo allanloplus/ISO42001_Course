@@ -133,7 +133,9 @@
         g.classList.toggle("cur", i === st.si);
         g.firstChild.style.width = i < st.si ? "100%" : "0";
       });
-      list.children[st.si].scrollIntoView({ block: "nearest" });
+      // 只捲動段落清單本身（scrollIntoView 在嵌入框裡會連外層網頁一起捲）
+      const cur = list.children[st.si], box = list.closest(".scene-list") || list.parentElement;
+      if (cur && box) { const top = cur.offsetTop - box.offsetTop; if (top < box.scrollTop || top + cur.offsetHeight > box.scrollTop + box.clientHeight) box.scrollTop = Math.max(0, top - 40); }
       try { localStorage.setItem(POS_KEY, String(st.si)); } catch (e) { }
     }
 
@@ -334,7 +336,12 @@
     $("#nextScene").onclick = () => goScene(st.si + 1, true);
     $("#rate").onchange = e => { st.rate = parseFloat(e.target.value); audio.playbackRate = st.rate; };
     $("#subs").onclick = e => { st.subs = !st.subs; e.target.textContent = st.subs ? "字幕：開" : "字幕：關"; bubble.classList.toggle("hidden-sub", !st.subs); };
-    $("#fs").onclick = () => { if (document.fullscreenElement) document.exitFullscreen(); else stage.requestFullscreen?.(); };
+    $("#fs").onclick = () => {
+      if (document.fullscreenElement) { document.exitFullscreen(); return; }
+      const fail = () => window.uiAlert && window.uiAlert("這個頁面被嵌在其他網站中，瀏覽器不允許全螢幕。\n請按右上角「↗ 另開視窗」，在新分頁就可以全螢幕播放。");
+      if (!stage.requestFullscreen || document.fullscreenEnabled === false) { fail(); return; }
+      Promise.resolve(stage.requestFullscreen()).catch(fail);
+    };
     document.addEventListener("keydown", e => {
       if (e.target.closest("select,input,textarea")) return;
       if (e.code === "Space") { e.preventDefault(); togglePlay(); }

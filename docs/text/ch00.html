@@ -52,7 +52,7 @@
     <div class="doc-actions">
       <a class="btn pink" href="../video.html?ch=ch00">▶ 觀看本章互動影音</a>
       <button class="btn soft" id="markRead">✓ 標記本章已讀</button>
-      <button class="btn soft" onclick="window.print()">🖨 列印／存 PDF</button>
+      <button class="btn soft" id="printBtn">🖨 列印／存 PDF</button>
     </div>
     <details class="mini-toc" open><summary>📑 本章目錄</summary><ol><li><a href="#0.1-歡迎來到-AI-管理系統的世界">0.1 歡迎來到 AI 管理系統的世界</a></li><li><a href="#0.2-AI-帶來哪些新風險從標準介紹讀起">0.2 AI 帶來哪些「新」風險？——從標準「介紹」讀起</a></li><li><a href="#0.3-生成式-AI-時代的企業痛點">0.3 生成式 AI 時代的企業痛點</a></li><li><a href="#0.4-知名事件警示前車之鑑">0.4 知名事件警示：前車之鑑</a></li><li><a href="#0.5-法規趨勢EU-AI-Act台灣-AI-基本法NIST-AI-RMF">0.5 法規趨勢：EU AI Act、台灣 AI 基本法、NIST AI RMF</a></li><li><a href="#0.6-ISOIEC-AI-標準家族地圖">0.6 ISO/IEC AI 標準家族地圖</a></li><li><a href="#0.7-為什麼要取得-42001-驗證">0.7 為什麼要取得 42001 驗證？</a></li><li><a href="#0.8-誰最需要導入-42001">0.8 誰最需要導入 42001？</a></li><li><a href="#0.9-本課程地圖與學習方式">0.9 本課程地圖與學習方式</a></li><li><a href="#本章重點回顧">本章重點回顧</a></li><li><a href="#自我檢測">自我檢測</a></li></ol></details>
     
@@ -716,6 +716,11 @@
     if (p[id] && p[id].text) btn.textContent = "✓ 本章已讀完";
   }
   btn.onclick = function () { Progress.mark(id, "text"); refresh(); };
+  // 列印：嵌在其他網站時瀏覽器會擋列印，改在新分頁開啟本章並自動列印
+  document.getElementById("printBtn").onclick = function () {
+    if (window.COURSE_EMBEDDED) window.open(location.pathname + "#print", "_blank"); else window.print();
+  };
+  if (location.hash === "#print") window.addEventListener("load", function () { setTimeout(function () { window.print(); }, 400); });
   window.addEventListener("scroll", function () {
     if (window.innerHeight + window.scrollY >= document.body.scrollHeight - 300) { Progress.mark(id, "text"); refresh(); }
   }, { passive: true });

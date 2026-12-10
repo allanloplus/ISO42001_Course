@@ -52,7 +52,7 @@
     <div class="doc-actions">
       <a class="btn pink" href="../video.html?ch=ch16">▶ 觀看本章互動影音</a>
       <button class="btn soft" id="markRead">✓ 標記本章已讀</button>
-      <button class="btn soft" onclick="window.print()">🖨 列印／存 PDF</button>
+      <button class="btn soft" id="printBtn">🖨 列印／存 PDF</button>
     </div>
     <details class="mini-toc" open><summary>📑 本章目錄</summary><ol><li><a href="#16.1-稽核發現的四種等級">16.1 稽核發現的四種等級</a></li><li><a href="#16.2-不符合事項的三段式寫法">16.2 不符合事項的三段式寫法</a></li><li><a href="#16.3-矯正措施回覆怎麼寫才會被接受">16.3 矯正措施回覆怎麼寫才會被接受</a></li><li><a href="#16.4-AI-情境常見不符合事項-17-例">16.4 AI 情境常見不符合事項 17 例</a></li><li><a href="#16.5-等級判定練習">16.5 等級判定練習</a></li><li><a href="#16.6-ISOIEC-42001-稽核檢查表">16.6 ISO/IEC 42001 稽核檢查表</a></li><li><a href="#16.7-管理案例福爾摩沙銀行的結束會議虛擬案例">16.7 管理案例：福爾摩沙銀行的結束會議（虛擬案例）</a></li><li><a href="#本章重點回顧">本章重點回顧</a></li><li><a href="#自我檢測">自我檢測</a></li></ol></details>
     
@@ -900,6 +900,11 @@
     if (p[id] && p[id].text) btn.textContent = "✓ 本章已讀完";
   }
   btn.onclick = function () { Progress.mark(id, "text"); refresh(); };
+  // 列印：嵌在其他網站時瀏覽器會擋列印，改在新分頁開啟本章並自動列印
+  document.getElementById("printBtn").onclick = function () {
+    if (window.COURSE_EMBEDDED) window.open(location.pathname + "#print", "_blank"); else window.print();
+  };
+  if (location.hash === "#print") window.addEventListener("load", function () { setTimeout(function () { window.print(); }, 400); });
   window.addEventListener("scroll", function () {
     if (window.innerHeight + window.scrollY >= document.body.scrollHeight - 300) { Progress.mark(id, "text"); refresh(); }
   }, { passive: true });

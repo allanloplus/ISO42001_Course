@@ -99,7 +99,7 @@ PAGE = """<!doctype html>
     <div class="doc-actions">
       <a class="btn pink" href="../video.html?ch={id}">▶ 觀看本章互動影音</a>
       <button class="btn soft" id="markRead">✓ 標記本章已讀</button>
-      <button class="btn soft" onclick="window.print()">🖨 列印／存 PDF</button>
+      <button class="btn soft" id="printBtn">🖨 列印／存 PDF</button>
     </div>
     {toc_box}
     {body}
@@ -119,6 +119,11 @@ PAGE = """<!doctype html>
     if (p[id] && p[id].text) btn.textContent = "✓ 本章已讀完";
   }}
   btn.onclick = function () {{ Progress.mark(id, "text"); refresh(); }};
+  // 列印：嵌在其他網站時瀏覽器會擋列印，改在新分頁開啟本章並自動列印
+  document.getElementById("printBtn").onclick = function () {{
+    if (window.COURSE_EMBEDDED) window.open(location.pathname + "#print", "_blank"); else window.print();
+  }};
+  if (location.hash === "#print") window.addEventListener("load", function () {{ setTimeout(function () {{ window.print(); }}, 400); }});
   window.addEventListener("scroll", function () {{
     if (window.innerHeight + window.scrollY >= document.body.scrollHeight - 300) {{ Progress.mark(id, "text"); refresh(); }}
   }}, {{ passive: true }});

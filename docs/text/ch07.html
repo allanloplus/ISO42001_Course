@@ -52,7 +52,7 @@
     <div class="doc-actions">
       <a class="btn pink" href="../video.html?ch=ch07">▶ 觀看本章互動影音</a>
       <button class="btn soft" id="markRead">✓ 標記本章已讀</button>
-      <button class="btn soft" onclick="window.print()">🖨 列印／存 PDF</button>
+      <button class="btn soft" id="printBtn">🖨 列印／存 PDF</button>
     </div>
     <details class="mini-toc" open><summary>📑 本章目錄</summary><ol><li><a href="#7.1-本章定位從設計圖到工地現場">7.1 本章定位：從「設計圖」到「工地現場」</a></li><li><a href="#7.2-條文-8.1-運作之規劃及控制">7.2 條文 8.1 運作之規劃及控制</a></li><li><a href="#7.3-條文-8.2-人工智慧風險評鑑">7.3 條文 8.2 人工智慧風險評鑑</a></li><li><a href="#7.4-條文-8.3-人工智慧風險處理">7.4 條文 8.3 人工智慧風險處理</a></li><li><a href="#7.5-條文-8.4-人工智慧系統衝擊評鑑">7.5 條文 8.4 人工智慧系統衝擊評鑑</a></li><li><a href="#7.6-把條文-8-串起來一次重大變更的完整旅程">7.6 把條文 8 串起來：一次重大變更的完整旅程</a></li><li><a href="#本章重點回顧">本章重點回顧</a></li><li><a href="#自我檢測">自我檢測</a></li></ol></details>
     
@@ -572,6 +572,11 @@
     if (p[id] && p[id].text) btn.textContent = "✓ 本章已讀完";
   }
   btn.onclick = function () { Progress.mark(id, "text"); refresh(); };
+  // 列印：嵌在其他網站時瀏覽器會擋列印，改在新分頁開啟本章並自動列印
+  document.getElementById("printBtn").onclick = function () {
+    if (window.COURSE_EMBEDDED) window.open(location.pathname + "#print", "_blank"); else window.print();
+  };
+  if (location.hash === "#print") window.addEventListener("load", function () { setTimeout(function () { window.print(); }, 400); });
   window.addEventListener("scroll", function () {
     if (window.innerHeight + window.scrollY >= document.body.scrollHeight - 300) { Progress.mark(id, "text"); refresh(); }
   }, { passive: true });

@@ -538,17 +538,25 @@
       ${licLine()}${signBlock(today(), done.length ? [...new Set(done.map(x => x.r.audKey))] : [S.player.aud], done.length ? [...new Set(done.map(x => x.r.meKey))] : [S.player.sex])}`;
   }
 
-  function openReport(html, unit) {
+  const doPrint = () => { document.body.classList.add("printing"); window.print(); };
+  function openReport(html, unit, standalone) {
     const m = $("#modal"), r = $("#report");
     r.innerHTML = html;
     const btns = el("div", "g-rbtns");
     const add = (cls, txt, fn) => { const b = el("button", cls, txt); b.type = "button"; b.onclick = fn; btns.appendChild(b); return b; };
-    add("btn", "🖨 列印／存成 PDF", () => {
-      document.body.classList.add("printing");
-      try { window.print(); } catch (e) { /* 嵌入框可能禁止列印 */ }
-      if (window.COURSE_EMBEDDED) setTimeout(() => { document.body.classList.remove("printing"); }, 1500);
-    });
-    if (window.COURSE_EMBEDDED) r.appendChild(el("p", "muted sm", "若列印視窗沒有出現：本頁被嵌在其他網站中，瀏覽器可能限制列印。請按右上角「↗ 另開視窗」在新分頁進行稽核，再列印報告。"));
+    if (standalone) {
+      // 由嵌入框另開的「可列印報告」分頁：只有報告本身
+      add("btn", "🖨 列印／存成 PDF", doPrint);
+      r.appendChild(btns); m.hidden = false; m.classList.add("standalone");
+      return;
+    }
+    if (window.COURSE_EMBEDDED) {
+      // 嵌在其他網站（如 Google 協作平台）時不能直接列印：把報告資料帶到新分頁再列印
+      const data = { player: S.player, unit: unit ? unit.id : null, results: unit ? { [unit.id]: S.results[unit.id] } : S.results };
+      const a = el("a", "btn", "🖨 開啟可列印的報告（新分頁）");
+      a.href = location.pathname + "#report=" + window.coursePack(data); a.target = "_blank"; a.rel = "noopener";
+      btns.appendChild(a);
+    } else add("btn", "🖨 列印／存成 PDF", doPrint);
     if (unit) {
       const nx = UNITS.find(x => x.no > unit.no && !S.results[x.id]);
       if (nx) add("btn pink", `下一站：${nx.place} ▶`, () => { m.hidden = true; playUnit(nx); });
@@ -657,10 +665,22 @@
   };
   $("#btnFinal").onclick = () => openReport(finalReport(), null);
   $("#btnReset").onclick = async () => { if (await uiConfirm("要清除所有稽核結果、全部重來嗎？", "全部重來", "取消")) { S.results = {}; save(); renderMap(); } };
-  $("#modal").addEventListener("click", e => { if (e.target.id === "modal") { $("#modal").hidden = true; if (!$("#scrPlay").hidden) { renderMap(); show("#scrMap"); } } });
+  $("#modal").addEventListener("click", e => { if (e.target.id === "modal" && !$("#modal").classList.contains("standalone")) { $("#modal").hidden = true; if (!$("#scrPlay").hidden) { renderMap(); show("#scrMap"); } } });
   syncToggles();
   window.AUDIT_GAME = { units: UNITS, conclude, reqStatus, state: () => S, play: id => playUnit(UNITS.find(u => u.id === id)) };
   if (!UNITS.length) return;
+  if (location.hash.indexOf("#report=") === 0) {
+    // 可列印報告模式：資料來自網址，不讀也不寫瀏覽器暫存
+    try {
+      const d = window.courseUnpack(location.hash.slice(8));
+      S = { player: d.player, results: d.results || {}, opts: S.opts };
+      const u = d.unit && UNITS.find(x => x.id === d.unit);
+      document.body.classList.add("report-only");
+      openReport(u ? unitReport(u, S.results[u.id]) : finalReport(), null, true);
+      window.addEventListener("load", () => setTimeout(doPrint, 500));
+      return;
+    } catch (e) { location.hash = ""; }
+  }
   const jump = QS.get("unit") && UNITS.find(u => u.id === QS.get("unit"));
   if (jump) { S.player = S.player || { sex: QS.get("sex") || "m", aud: QS.get("aud") || "fair" }; playUnit(jump); }
   else if (S.player && Object.keys(S.results).length) { renderMap(); show("#scrMap"); }

@@ -131,6 +131,10 @@ window.Progress = {
   var embedded = false;
   try { embedded = window.self !== window.top; } catch (e) { embedded = true; }
   window.COURSE_EMBEDDED = embedded;
+  // 嵌入框裡不能列印、可能也不能下載，而且新分頁讀不到嵌入框裡的暫存資料，
+  // 所以把要帶過去的資料打包進網址的 # 後面，由新分頁（不受限制）負責列印與下載。
+  window.coursePack = function (o) { return btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""); };
+  window.courseUnpack = function (s) { s = s.replace(/-/g, "+").replace(/_/g, "/"); while (s.length % 4) s += "="; return JSON.parse(decodeURIComponent(escape(atob(s)))); };
   if (embedded) {
     var addLink = function () {
       var nav = document.querySelector(".topbar nav"); if (!nav) return;

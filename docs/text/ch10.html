@@ -52,7 +52,7 @@
     <div class="doc-actions">
       <a class="btn pink" href="../video.html?ch=ch10">▶ 觀看本章互動影音</a>
       <button class="btn soft" id="markRead">✓ 標記本章已讀</button>
-      <button class="btn soft" onclick="window.print()">🖨 列印／存 PDF</button>
+      <button class="btn soft" id="printBtn">🖨 列印／存 PDF</button>
     </div>
     <details class="mini-toc" open><summary>📑 本章目錄</summary><ol><li><a href="#10.1-附錄-A-與附錄-B-是什麼關係">10.1 附錄 A 與附錄 B 是什麼關係？</a></li><li><a href="#10.2-附錄-A-全覽9-大領域38-項控制措施">10.2 附錄 A 全覽：9 大領域、38 項控制措施</a></li><li><a href="#10.3-A.2-人工智慧相關政策">10.3 A.2 人工智慧相關政策</a></li><li><a href="#10.4-A.3-內部組織">10.4 A.3 內部組織</a></li><li><a href="#10.5-A.4-人工智慧系統資源">10.5 A.4 人工智慧系統資源</a></li><li><a href="#10.6-A.5-人工智慧系統之衝擊評鑑">10.6 A.5 人工智慧系統之衝擊評鑑</a></li><li><a href="#10.7-A.2A.5-與條文的對照">10.7 A.2–A.5 與條文的對照</a></li><li><a href="#本章重點回顧">本章重點回顧</a></li><li><a href="#自我檢測">自我檢測</a></li></ol></details>
     
@@ -1300,6 +1300,11 @@ AI 系統清冊、架構圖、資料流程圖、清冊更新紀錄、清冊與�
     if (p[id] && p[id].text) btn.textContent = "✓ 本章已讀完";
   }
   btn.onclick = function () { Progress.mark(id, "text"); refresh(); };
+  // 列印：嵌在其他網站時瀏覽器會擋列印，改在新分頁開啟本章並自動列印
+  document.getElementById("printBtn").onclick = function () {
+    if (window.COURSE_EMBEDDED) window.open(location.pathname + "#print", "_blank"); else window.print();
+  };
+  if (location.hash === "#print") window.addEventListener("load", function () { setTimeout(function () { window.print(); }, 400); });
   window.addEventListener("scroll", function () {
     if (window.innerHeight + window.scrollY >= document.body.scrollHeight - 300) { Progress.mark(id, "text"); refresh(); }
   }, { passive: true });
