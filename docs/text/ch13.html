@@ -52,7 +52,7 @@
     <div class="doc-actions">
       <a class="btn pink" href="../video.html?ch=ch13">▶ 觀看本章互動影音</a>
       <button class="btn soft" id="markRead">✓ 標記本章已讀</button>
-      <button class="btn soft" onclick="window.print()">🖨 列印／存 PDF</button>
+      <button class="btn soft" id="printBtn">🖨 列印／存 PDF</button>
     </div>
     <details class="mini-toc" open><summary>📑 本章目錄</summary><ol><li><a href="#本章導讀">本章導讀</a></li><li><a href="#附錄-C潛在與-AI-相關的組織目標和風險來源">附錄 C：潛在與 AI 相關的組織目標和風險來源</a></li><li><a href="#附錄-DAIMS-在各領域或行業中的應用">附錄 D：AIMS 在各領域或行業中的應用</a></li><li><a href="#42001-與-27001--27701--9001-條文對照">42001 與 27001 / 27701 / 9001 條文對照</a></li><li><a href="#整合管理系統IMS作法">整合管理系統（IMS）作法</a></li><li><a href="#導入路徑約-69-個月里程碑">導入路徑：約 6–9 個月里程碑</a></li><li><a href="#AIMS-文件架構一階到四階">AIMS 文件架構（一階到四階）</a></li><li><a href="#本章重點回顧">本章重點回顧</a></li><li><a href="#自我檢測">自我檢測</a></li></ol></details>
     
@@ -795,6 +795,11 @@
     if (p[id] && p[id].text) btn.textContent = "✓ 本章已讀完";
   }
   btn.onclick = function () { Progress.mark(id, "text"); refresh(); };
+  // 列印：嵌在其他網站時瀏覽器會擋列印，改在新分頁開啟本章並自動列印
+  document.getElementById("printBtn").onclick = function () {
+    if (window.COURSE_EMBEDDED) window.open(location.pathname + "#print", "_blank"); else window.print();
+  };
+  if (location.hash === "#print") window.addEventListener("load", function () { setTimeout(function () { window.print(); }, 400); });
   window.addEventListener("scroll", function () {
     if (window.innerHeight + window.scrollY >= document.body.scrollHeight - 300) { Progress.mark(id, "text"); refresh(); }
   }, { passive: true });

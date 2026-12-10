@@ -139,6 +139,8 @@
         <button class="btn soft" id="dlPng">🖼 下載證書 PNG</button>
         <button class="btn soft" id="dlQa">📝 下載題目與解答 PNG</button>
       </div>
+      ${window.COURSE_EMBEDDED ? `<p class="notice">📌 本頁被嵌在其他網站中，瀏覽器可能會擋下載。若上面的下載按鈕沒有反應，請按
+        <a class="btn sm" id="certTab" target="_blank" rel="noopener" href="#">↗ 在新分頁開啟我的證書</a> 再下載（證書內容會一起帶過去，不必重考）。</p>` : ""}
       <h3>測驗題目與解答</h3>
       <ol class="answer-list">${paper.map(p => `<li>${esc(p.q)}<br>
         ${p.options.map((o, k) => `<span style="${k === p.answer ? "color:var(--ok);font-weight:700" : ""}">(${"ABCD"[k]}) ${esc(o)}${k === p.answer ? " ✔" : ""}</span>`).join("<br>")}
@@ -151,6 +153,7 @@
       // 以 file:// 開啟時圖片會污染 canvas，改為不含頭像重繪以便下載
       try { cv.toDataURL(); } catch (e) { drawCert(cv, null, null, null); }
     });
+    if ($("#certTab")) $("#certTab").href = location.pathname + "#cert=" + window.coursePack({ info, result, paper });
     const base = `ISO42001結業證書_${info.name}_${result.certNo}`;
     $("#dlPng").onclick = () => download($("#certCanvas").toDataURL("image/png"), base + ".png");
     $("#dlQa").onclick = () => qaPages().forEach((c, i, all) => download(c.toDataURL("image/png"), `${base}_題目與解答${all.length > 1 ? "_" + (i + 1) : ""}.png`));
@@ -291,5 +294,13 @@
     });
     pages.forEach((p, i) => { const cc = p.getContext("2d"); cc.fillStyle = "#999"; cc.font = `400 18px ${FONT}`; cc.textAlign = "center"; cc.fillText(`第 ${i + 1} / ${pages.length} 頁`, W / 2, H - 45); cc.font = `400 16px ${FONT}`; cc.fillText(CREDIT, W / 2, H - 72); if (window.LICENSE) cc.fillText(window.licenseText(), W / 2, H - 96); });
     return pages;
+  }
+
+  // 由嵌入框另開的證書分頁：從網址還原通過紀錄，直接顯示證書（不重考、不重複回傳紀錄）
+  if (location.hash.indexOf("#cert=") === 0) {
+    try {
+      const d = window.courseUnpack(location.hash.slice(6));
+      if (d.result && d.result.passed && d.info && d.paper) { info = d.info; result = d.result; paper = d.paper; renderPass(); show("#stepResult"); }
+    } catch (e) { /* 網址資料不完整就照一般流程 */ }
   }
 })();

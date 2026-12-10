@@ -52,7 +52,7 @@
     <div class="doc-actions">
       <a class="btn pink" href="../video.html?ch=ch06">▶ 觀看本章互動影音</a>
       <button class="btn soft" id="markRead">✓ 標記本章已讀</button>
-      <button class="btn soft" onclick="window.print()">🖨 列印／存 PDF</button>
+      <button class="btn soft" id="printBtn">🖨 列印／存 PDF</button>
     </div>
     <details class="mini-toc" open><summary>📑 本章目錄</summary><ol><li><a href="#6.1-本章定位給-AIMS-加滿補給">6.1 本章定位：給 AIMS 加滿補給</a></li><li><a href="#6.2-條文-7.1-資源">6.2 條文 7.1 資源</a></li><li><a href="#6.3-條文-7.2-能力">6.3 條文 7.2 能力</a></li><li><a href="#6.4-條文-7.3-認知">6.4 條文 7.3 認知</a></li><li><a href="#6.5-條文-7.4-溝通或傳達">6.5 條文 7.4 溝通或傳達</a></li><li><a href="#6.6-條文-7.5-文件化資訊">6.6 條文 7.5 文件化資訊</a></li><li><a href="#本章重點回顧">本章重點回顧</a></li><li><a href="#自我檢測">自我檢測</a></li></ol></details>
     
@@ -802,6 +802,11 @@
     if (p[id] && p[id].text) btn.textContent = "✓ 本章已讀完";
   }
   btn.onclick = function () { Progress.mark(id, "text"); refresh(); };
+  // 列印：嵌在其他網站時瀏覽器會擋列印，改在新分頁開啟本章並自動列印
+  document.getElementById("printBtn").onclick = function () {
+    if (window.COURSE_EMBEDDED) window.open(location.pathname + "#print", "_blank"); else window.print();
+  };
+  if (location.hash === "#print") window.addEventListener("load", function () { setTimeout(function () { window.print(); }, 400); });
   window.addEventListener("scroll", function () {
     if (window.innerHeight + window.scrollY >= document.body.scrollHeight - 300) { Progress.mark(id, "text"); refresh(); }
   }, { passive: true });

@@ -245,3 +245,8 @@
   body.printing .g-rbtns { display: none; }
   .g-stamp { animation: none; }
 }
+
+/* 可列印報告分頁（由嵌入框另開）：只顯示報告 */
+body.report-only > .topbar, body.report-only > main, body.report-only > footer { display: none; }
+body.report-only .g-modal { position: static; background: var(--bg); padding: 20px 12px; }
+a.btn { text-decoration: none; }
