@@ -145,7 +145,17 @@
 .g-slots { display: grid; gap: 8px; align-content: start; }
 .g-slot { display: grid; grid-template-columns: minmax(110px, 36%) 1fr; gap: 8px; align-items: center; }
 .g-slot .lbl { font-weight: 700; font-size: 15px; line-height: 1.4; }
-.g-slot .drop { min-height: 46px; border: 2px dashed var(--line); border-radius: 10px; padding: 4px; background: var(--surface-2); }
+.g-slot .drop { min-height: 46px; border: 2px dashed var(--line); border-radius: 10px; padding: 4px; background: var(--surface-2); cursor: pointer; position: relative; }
+.g-slot .drop:empty::after { content: "＋ 點這裡選卡片"; color: var(--muted); font-size: 14px; position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none; }
+.g-slot .drop.choosing { border-color: var(--brand); border-style: solid; }
+.g-chooser { border: 2px solid var(--brand); border-radius: 12px; padding: 8px; background: var(--surface); display: grid; gap: 6px; box-shadow: var(--shadow); }
+.g-chooser-hd { font-size: 13.5px; font-weight: 700; color: var(--brand); }
+.g-chooser-item { text-align: left; font: inherit; font-size: 15px; line-height: 1.45; color: #1d2433; background: #fff8e0; border: 2px solid #f2c063; border-radius: 10px; padding: 8px 12px; cursor: pointer; }
+.g-chooser-item.used { background: var(--surface-2); border-color: var(--line); color: var(--text); }
+.g-chooser-item.clear { background: transparent; border-style: dashed; border-color: var(--line); color: var(--muted); }
+.g-chooser-item small { display: block; color: var(--muted); font-size: 12px; }
+.g-chooser-item:hover { border-color: var(--brand); }
+.g-pool.empty::after { content: "卡片都放好了 👍"; color: var(--muted); font-size: 14px; }
 .g-slot .drop.over, .g-pool.over { border-color: var(--brand); background: color-mix(in srgb, var(--brand) 10%, var(--surface)); }
 .g-slot .drop.ok { border: 2px solid #2e9e5b; } .g-slot .drop.ng { border: 2px solid #e0563b; }
 
@@ -230,6 +240,9 @@
   .g-pick img { height: 110px; }
   .g-maplist { grid-template-columns: 1fr 1fr; }
   .g-drag { grid-template-columns: 1fr; }
+  .g-slot { grid-template-columns: 1fr; gap: 4px; }
+  .g-pool { order: 2; }
+  .g-card { font-size: 14.5px; }
   .g-steps em { display: none; } .g-steps span { justify-content: center; }
   .g-txt { font-size: 15.5px; } .g-face { width: 50px; height: 50px; }
   .g-report { padding: 18px 14px; }
