@@ -246,48 +246,86 @@
       const wrap = el("div"), grid = el("div", "g-drag"), pool = el("div", "g-pool"), slots = el("div", "g-slots");
       grid.append(pool, slots);
       const submit = el("button", "btn", "提交 ✔"); submit.type = "button"; submit.id = "dragSubmit";
-      wrap.append(grid, el("div", "muted g-tip", "拖曳卡片到右邊的欄位；也可以先點卡片、再點欄位。放錯可以拖回來或直接換一張。"), submit);
+      wrap.append(grid, el("div", "muted g-tip", "三種作法都可以：① 點一下欄位，從清單選卡片（手機最方便）② 先點卡片、再點欄位 ③ 直接拖曳。放錯可以再點欄位換一張。"), submit);
       shuffle(step.items).forEach(it => { const c = el("div", "g-card", esc(T(it.text))); c.dataset.id = it.id; c.tabIndex = 0; pool.appendChild(c); });
       const drops = step.slots.map(s => {
         const row = el("div", "g-slot", `<div class="lbl">${esc(T(s.text))}</div>`), d = el("div", "drop");
-        d._accept = s.accept; row.appendChild(d); slots.appendChild(row); return d;
+        d._accept = s.accept; d.tabIndex = 0; d.setAttribute("role", "button"); d.setAttribute("aria-label", `選擇要放進「${T(s.text)}」的卡片`);
+        row.appendChild(d); slots.appendChild(row); return d;
       });
-      let selected = null, locked = false;
+      let selected = null, locked = false, dragged = false;
+      const closeChooser = () => { const c = wrap.querySelector(".g-chooser"); if (c) c.remove(); wrap.querySelectorAll(".drop.choosing").forEach(x => x.classList.remove("choosing")); };
       const place = (card, target) => {
-        if (target.classList.contains("drop") && target.firstChild && target.firstChild !== card) pool.appendChild(target.firstChild);
+        closeChooser();
+        const old = target.classList.contains("drop") ? target.querySelector(".g-card") : null;
+        if (old && old !== card) pool.appendChild(old);
         target.appendChild(card); card.classList.remove("sel"); selected = null; sfx("tick");
+        pool.classList.toggle("empty", !pool.querySelector(".g-card"));
       };
+      // 點欄位 → 就地展開卡片清單讓玩家選（手機不必拖曳、也不必來回捲動）
+      function openChooser(drop) {
+        const already = drop.classList.contains("choosing");
+        closeChooser(); if (already) return;
+        drop.classList.add("choosing");
+        const box = el("div", "g-chooser", `<div class="g-chooser-hd">選一張卡片放進這一格：</div>`);
+        const cur = drop.querySelector(".g-card");
+        [...wrap.querySelectorAll(".g-card")].filter(c => c !== cur).forEach(c => {
+          const inSlot = c.parentElement.classList.contains("drop");
+          const b = el("button", "g-chooser-item" + (inSlot ? " used" : ""), esc(c.textContent) + (inSlot ? `<small>（已放在別格，選它會搬過來）</small>` : "")); b.type = "button";
+          b.onclick = ev => { ev.stopPropagation(); place(c, drop); };
+          box.appendChild(b);
+        });
+        if (cur) { const b = el("button", "g-chooser-item clear", "✕ 清空這一格"); b.type = "button"; b.onclick = ev => { ev.stopPropagation(); place(cur, pool); }; box.appendChild(b); }
+        drop.parentElement.insertAdjacentElement("afterend", box);
+        const r = box.getBoundingClientRect(); if (r.bottom > window.innerHeight) window.scrollBy({ top: r.bottom - window.innerHeight + 12, behavior: "smooth" });
+      }
       wrap.addEventListener("click", e => {
         if (locked) return;
+        if (dragged) { dragged = false; return; }          // 剛拖完的那一下不算點擊
+        if (e.target.closest(".g-chooser")) return;
+        const drop = e.target.closest(".drop");
+        if (drop) { if (selected) place(selected, drop); else openChooser(drop); return; }
         const c = e.target.closest(".g-card");
-        if (c) { if (selected) selected.classList.remove("sel"); selected = selected === c ? null : c; if (selected) c.classList.add("sel"); return; }
-        const d = e.target.closest(".drop, .g-pool");
-        if (d && selected) place(selected, d);
+        if (c) { closeChooser(); if (selected) selected.classList.remove("sel"); selected = selected === c ? null : c; if (selected) c.classList.add("sel"); return; }
+        if (e.target.closest(".g-pool") && selected) place(selected, pool);
       });
+      wrap.addEventListener("keydown", e => { const d = e.target.closest && e.target.closest(".drop"); if (d && !locked && (e.key === "Enter" || e.key === " ") && e.target === d) { e.preventDefault(); if (selected) place(selected, d); else openChooser(d); } });
       wrap.addEventListener("pointerdown", e => {
         const c = e.target.closest(".g-card"); if (!c || locked || e.button > 0) return;
-        const sx = e.clientX, sy = e.clientY; let ghost = null, over = null;
-        const move = ev => {
-          if (!ghost && Math.hypot(ev.clientX - sx, ev.clientY - sy) < 8) return;
-          if (!ghost) { ghost = c.cloneNode(true); ghost.classList.add("ghost"); ghost.style.width = c.offsetWidth + "px"; document.body.appendChild(ghost); c.style.opacity = ".3"; }
-          ghost.style.left = (ev.clientX - 24) + "px"; ghost.style.top = (ev.clientY - 20) + "px";
-          const t = document.elementFromPoint(ev.clientX, ev.clientY), d = t && t.closest(".drop, .g-pool");
+        const sx = e.clientX, sy = e.clientY; let ghost = null, over = null, lx = sx, ly = sy, raf = 0;
+        const hit = () => {
+          const t = document.elementFromPoint(lx, ly), d = t && t.closest(".drop, .g-pool");
           if (over && over !== d) over.classList.remove("over");
           over = d; if (d) d.classList.add("over");
         };
+        // 拖到畫面上下邊緣時自動捲動，手機上才拖得到下面的欄位
+        const autoScroll = () => {
+          const edge = 70, h = window.innerHeight;
+          const v = ly > h - edge ? Math.min(18, (ly - (h - edge)) / 3) : ly < edge ? -Math.min(18, (edge - ly) / 3) : 0;
+          if (v) { window.scrollBy(0, v); hit(); }
+          raf = requestAnimationFrame(autoScroll);
+        };
+        const move = ev => {
+          lx = ev.clientX; ly = ev.clientY;
+          if (!ghost && Math.hypot(lx - sx, ly - sy) < 8) return;
+          if (!ghost) { closeChooser(); ghost = c.cloneNode(true); ghost.classList.add("ghost"); ghost.style.width = Math.min(c.offsetWidth, 260) + "px"; document.body.appendChild(ghost); c.style.opacity = ".3"; raf = requestAnimationFrame(autoScroll); }
+          ghost.style.left = (lx - 24) + "px"; ghost.style.top = (ly - 20) + "px";
+          hit();
+        };
         const up = () => {
           document.removeEventListener("pointermove", move); document.removeEventListener("pointerup", up); document.removeEventListener("pointercancel", up);
+          cancelAnimationFrame(raf);
           if (!ghost) return;
-          ghost.remove(); c.style.opacity = "";
+          ghost.remove(); c.style.opacity = ""; dragged = true; setTimeout(() => { dragged = false; }, 60);
           if (over) { over.classList.remove("over"); place(c, over); }
         };
         document.addEventListener("pointermove", move); document.addEventListener("pointerup", up); document.addEventListener("pointercancel", up);
       });
       submit.onclick = async () => {
-        if (drops.some(d => !d.firstChild) && !(await uiConfirm("還有欄位是空的，確定要提交嗎？", "提交", "再想想"))) return;
-        locked = true; submit.disabled = true;
+        if (drops.some(d => !d.querySelector(".g-card")) && !(await uiConfirm("還有欄位是空的，確定要提交嗎？", "提交", "再想想"))) return;
+        locked = true; submit.disabled = true; closeChooser();
         let n = 0;
-        drops.forEach(d => { const ok = !!d.firstChild && d.firstChild.dataset.id === d._accept; if (ok) n++; d.classList.add(ok ? "ok" : "ng"); });
+        drops.forEach(d => { const k = d.querySelector(".g-card"), ok = !!k && k.dataset.id === d._accept; if (ok) n++; d.classList.add(ok ? "ok" : "ng"); });
         const g = gradeBy(step.grading, n), o = step.outcomes[g];
         const ans = step.slots.map(s => `${s.text} ← ${(step.items.find(x => x.id === s.accept) || {}).text}`).join("；");
         res({ marks: [toMark(step, o)], say: o.say, extra: `配對正確 ${n}／${drops.length}。參考答案：${ans}` });
