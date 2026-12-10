@@ -32,7 +32,7 @@
       err.textContent = msg;
       if (msg) ok = false;
     });
-    if (!$("#agree").checked) { ok = false; alert("請勾選同意個人資料蒐集告知事項。"); }
+    if (!$("#agree").checked) { ok = false; uiAlert("請勾選同意個人資料蒐集告知事項。"); }
     return ok ? v : null;
   }
 
@@ -80,7 +80,7 @@
     const missing = paper.map((p, i) => p.pick == null ? i : -1).filter(i => i >= 0);
     if (missing.length) {
       document.querySelectorAll(".qitem").forEach((d, i) => d.classList.toggle("missing", missing.includes(i)));
-      alert(`尚有 ${missing.length} 題未作答：第 ${missing.map(i => i + 1).join("、")} 題`);
+      uiAlert(`尚有 ${missing.length} 題未作答：第 ${missing.map(i => i + 1).join("、")} 題`);
       document.querySelectorAll(".qitem")[missing[0]].scrollIntoView({ behavior: "smooth", block: "center" });
       return;
     }
@@ -165,7 +165,7 @@
         qaPages().forEach(c => { doc.addPage("a4", "portrait"); doc.addImage(c.toDataURL("image/jpeg", 0.9), "JPEG", 0, 0, 210, 297); });
         doc.save(base + ".pdf");
       } catch (e) {
-        alert("PDF 元件載入失敗（瀏覽器不支援），將改用列印功能，請在列印視窗選擇「另存為 PDF」。");
+        uiAlert("PDF 元件載入失敗（瀏覽器不支援），將改用列印功能，請在列印視窗選擇「另存為 PDF」。");
         printFallback();
       }
       btn.disabled = false; btn.textContent = "📄 下載證書 PDF（含題目與解答）";

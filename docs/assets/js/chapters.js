@@ -93,3 +93,51 @@ window.Progress = {
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", apply); else apply();
 })();
+
+/* 頁面內的確認／提示視窗
+ * 課程被嵌在其他網站（例如 Google 協作平台）的框架裡時，瀏覽器會擋掉 alert()／confirm()，
+ * 按鈕看起來就像沒反應，所以一律改用頁面內的視窗。
+ * uiConfirm(訊息, 確定鈕文字, 取消鈕文字) → Promise<boolean>；uiAlert(訊息) → Promise */
+(function () {
+  // 視窗出現在最後一次點擊的位置附近：嵌入框很高時，置中的視窗可能落在看不到的地方
+  var lastY = null;
+  document.addEventListener("pointerdown", function (e) { lastY = e.clientY; }, true);
+  function dialog(msg, okText, cancelText) {
+    return new Promise(function (resolve) {
+      var back = document.createElement("div");
+      back.className = "ui-dialog-back";
+      back.innerHTML = '<div class="ui-dialog" role="alertdialog" aria-modal="true"><p></p><div class="ui-dialog-btns"></div></div>';
+      back.querySelector("p").textContent = msg;
+      var btns = back.querySelector(".ui-dialog-btns");
+      function close(v) { document.removeEventListener("keydown", onKey, true); back.remove(); resolve(v); }
+      function onKey(e) { if (e.key === "Escape") { e.stopPropagation(); close(false); } }
+      if (cancelText) { var c = document.createElement("button"); c.type = "button"; c.className = "btn soft"; c.textContent = cancelText; c.onclick = function () { close(false); }; btns.appendChild(c); }
+      var ok = document.createElement("button"); ok.type = "button"; ok.className = "btn"; ok.textContent = okText || "確定"; ok.onclick = function () { close(true); }; btns.appendChild(ok);
+      back.addEventListener("click", function (e) { if (e.target === back) close(false); });
+      document.addEventListener("keydown", onKey, true);
+      document.body.appendChild(back);
+      if (lastY != null) {
+        var box = back.firstChild, h = box.offsetHeight;
+        back.style.alignItems = "flex-start";
+        box.style.marginTop = Math.max(8, Math.min(window.innerHeight - h - 24, lastY - h / 2)) + "px";
+      }
+      ok.focus({ preventScroll: true });
+    });
+  }
+  window.uiConfirm = function (msg, okText, cancelText) { return dialog(msg, okText || "確定", cancelText || "取消"); };
+  window.uiAlert = function (msg) { return dialog(msg, "知道了", ""); };
+
+  // 被嵌在其他網站時，在導覽列加一個「另開視窗」連結（列印、全螢幕在嵌入框裡可能被限制）
+  var embedded = false;
+  try { embedded = window.self !== window.top; } catch (e) { embedded = true; }
+  window.COURSE_EMBEDDED = embedded;
+  if (embedded) {
+    var addLink = function () {
+      var nav = document.querySelector(".topbar nav"); if (!nav) return;
+      var a = document.createElement("a");
+      a.href = location.href; a.target = "_blank"; a.rel = "noopener"; a.textContent = "↗ 另開視窗"; a.title = "在新分頁開啟本頁（畫面較大，列印也較穩定）";
+      nav.appendChild(a);
+    };
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", addLink); else addLink();
+  }
+})();

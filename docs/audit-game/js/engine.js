@@ -283,8 +283,8 @@
         };
         document.addEventListener("pointermove", move); document.addEventListener("pointerup", up); document.addEventListener("pointercancel", up);
       });
-      submit.onclick = () => {
-        if (drops.some(d => !d.firstChild) && !confirm("還有欄位是空的，確定要提交嗎？")) return;
+      submit.onclick = async () => {
+        if (drops.some(d => !d.firstChild) && !(await uiConfirm("還有欄位是空的，確定要提交嗎？", "提交", "再想想"))) return;
         locked = true; submit.disabled = true;
         let n = 0;
         drops.forEach(d => { const ok = !!d.firstChild && d.firstChild.dataset.id === d._accept; if (ok) n++; d.classList.add(ok ? "ok" : "ng"); });
@@ -543,7 +543,12 @@
     r.innerHTML = html;
     const btns = el("div", "g-rbtns");
     const add = (cls, txt, fn) => { const b = el("button", cls, txt); b.type = "button"; b.onclick = fn; btns.appendChild(b); return b; };
-    add("btn", "🖨 列印／存成 PDF", () => { document.body.classList.add("printing"); window.print(); });
+    add("btn", "🖨 列印／存成 PDF", () => {
+      document.body.classList.add("printing");
+      try { window.print(); } catch (e) { /* 嵌入框可能禁止列印 */ }
+      if (window.COURSE_EMBEDDED) setTimeout(() => { document.body.classList.remove("printing"); }, 1500);
+    });
+    if (window.COURSE_EMBEDDED) r.appendChild(el("p", "muted sm", "若列印視窗沒有出現：本頁被嵌在其他網站中，瀏覽器可能限制列印。請按右上角「↗ 另開視窗」在新分頁進行稽核，再列印報告。"));
     if (unit) {
       const nx = UNITS.find(x => x.no > unit.no && !S.results[x.id]);
       if (nx) add("btn pink", `下一站：${nx.place} ▶`, () => { m.hidden = true; playUnit(nx); });
@@ -645,13 +650,13 @@
   };
   $("#btnRole").onclick = () => { renderPick(); show("#scrStart"); };
   renderPick();
-  $("#btnBack").onclick = () => {
-    if (!confirm("要離開這個流程嗎？本流程目前的作答不會保存。")) return;
+  $("#btnBack").onclick = async () => {
+    if (!(await uiConfirm("要離開這個流程、回到樓層圖嗎？\n本流程目前的作答不會保存。", "回樓層圖", "繼續稽核"))) return;
     runId++; advance = null; clearInterval(typing); voice.pause();
     renderMap(); show("#scrMap");
   };
   $("#btnFinal").onclick = () => openReport(finalReport(), null);
-  $("#btnReset").onclick = () => { if (confirm("要清除所有稽核結果、全部重來嗎？")) { S.results = {}; save(); renderMap(); } };
+  $("#btnReset").onclick = async () => { if (await uiConfirm("要清除所有稽核結果、全部重來嗎？", "全部重來", "取消")) { S.results = {}; save(); renderMap(); } };
   $("#modal").addEventListener("click", e => { if (e.target.id === "modal") { $("#modal").hidden = true; if (!$("#scrPlay").hidden) { renderMap(); show("#scrMap"); } } });
   syncToggles();
   window.AUDIT_GAME = { units: UNITS, conclude, reqStatus, state: () => S, play: id => playUnit(UNITS.find(u => u.id === id)) };
