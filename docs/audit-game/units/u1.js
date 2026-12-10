@@ -17,7 +17,7 @@
   <rect y="402" width="960" height="138" fill="url(#u1-floor)"/>
   <rect y="394" width="960" height="10" fill="#c3cfe2"/>
   <g stroke="#b99a6c" stroke-width="2" opacity=".45"><line x1="0" y1="446" x2="960" y2="446"/><line x1="0" y1="492" x2="960" y2="492"/></g>
-  <text x="480" y="26" text-anchor="middle" font-size="13" fill="#8a96ab" letter-spacing="6">智聯科技　7F　大會議室</text>
+  <text x="480" y="26" text-anchor="middle" font-size="13" fill="#8a96ab" letter-spacing="6">智聯科技　6F　大會議室</text>
 
   <!-- 窗外街景 -->
   <rect x="24" y="48" width="170" height="160" rx="6" fill="url(#u1-sky)" stroke="#8494ad" stroke-width="6"/>

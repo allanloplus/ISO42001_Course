@@ -31,12 +31,12 @@ import zipfile
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 # 不放進授權版的資料夾與檔案（講師用素材、內部撰寫規格、簡報建置工具等）
-EXCLUDE_DIRS = {".git", "dist", "node_modules", "__pycache__", os.path.join("slides", "assets")}
+EXCLUDE_DIRS = {".git", "dist", "node_modules", "__pycache__", os.path.join("slides", "assets"), os.path.join("tools", "audit-game-src")}
 EXCLUDE_FILES = {
     "README.md", ".gitignore", os.path.join("content", "SPEC.md"),
     *(os.path.join("tools", f) for f in (
         "make_license_package.py", "build_pptx.js", "package.json", "package-lock.json",
-        "crop_characters.py", "allan_sheet.jpg", "arale_sheet.jpg", "signature_source.webp")),
+        "crop_characters.py", "crop_game_characters.py", "allan_sheet.jpg", "arale_sheet.jpg", "signature_source.webp")),
 }
 EXCLUDE_PATTERNS = [r"\.pptx$", r"\.pyc$", r"\.tmp$"]
 
@@ -58,6 +58,7 @@ CUSTOMER_README = """# ISO/IEC 42001:2023 人工智慧管理系統線上課程�
 
 - 線上文字教材：`docs/text/ch00.html` 起
 - 互動影音教材：`docs/video.html`
+- AIMS 稽核模擬遊戲：`docs/audit-game/index.html`
 - 課後測驗與結業證書：`docs/quiz.html`（通過分數、講師名稱與測驗結果回傳網址可在 `docs/assets/js/quiz-data.js` 設定，
   回傳方式請見 `tools/google_apps_script.gs`）
 

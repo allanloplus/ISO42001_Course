@@ -382,7 +382,7 @@
   async function playUnit(u) {
     const my = ++runId;                       // 中途離開時，讓舊流程不再往下跑
     const alive = () => my === runId;
-    G.unit = u; G.hints = aud().hints; lineNo = 0; G.rec = { date: today(), aud: aud().name, me: me().name, steps: [] };
+    G.unit = u; G.hints = aud().hints; lineNo = 0; G.rec = { date: today(), aud: aud().name, audKey: S.player.aud, me: me().name, meKey: S.player.sex, steps: [] };
     $("#audSprite").src = aud().img; $("#youSprite").querySelector("img").src = me().img; $("#youSprite").querySelector("span").textContent = me().name;
     show("#scrPlay");
     $("#uTitle").textContent = `單元 ${u.no}｜${u.title}`;
@@ -449,7 +449,12 @@
   };
 
   // ---------- 報告 ----------
-  const signBlock = (d, name) => `<div class="g-sign"><span>主導稽核員</span><span class="g-signname">${esc(name)}</span><span>${esc(d)}</span></div>`;
+  // 簽章欄：以圖像代替簽章——左邊受稽方代表，右邊主導稽核員
+  const seal = (c, cls) => `<span class="g-seal ${cls}"><img src="${c.img}" alt="${esc(c.name)}"><b>${esc(c.name)}</b></span>`;
+  const signBlock = (d, audKeys, meKeys) => `<div class="g-sign">
+    <div><span class="g-signlbl">受稽方代表</span>${meKeys.filter(k => PLAYERS[k]).map(k => seal(PLAYERS[k], "me")).join("")}</div>
+    <div><span class="g-signlbl">主導稽核員</span>${audKeys.filter(k => AUDITORS[k]).map(k => seal(AUDITORS[k], "aud")).join("")}</div>
+    <span class="g-signdate">${esc(d)}</span></div>`;
   const licLine = () => (window.LICENSE && window.licenseText) ? `<p class="g-lic">${esc(window.licenseText())}</p>` : "";
   const ORDER = { MAJ: 0, MIN: 1, OBS: 2, OFI: 3, C: 4 };
   function findingCard(no, m) {
@@ -487,7 +492,7 @@
       ${goods.length ? `<ul>${goods.map(m => `<li><b>${esc(m.step)}${m.label ? "｜" + esc(m.label) : ""}</b>：${esc(m.evidence)}</li>`).join("")}</ul>` : "<p>—</p>"}
       ${u.tips ? `<h3>Allan 顧問的課後叮嚀</h3><div class="g-tips"><img src="../assets/img/expr/allan_point.webp" alt=""><ul>${u.tips.map(t => `<li>${esc(T(t))}</li>`).join("")}</ul></div>` : ""}
       <p class="muted sm">說明：稽核以抽樣方式進行，未發現不符合不代表不存在。次要缺失與重大缺失應依 10.2 進行原因分析並採取矯正措施，於驗證機構規定期限內回覆；本報告之情境、公司與人物皆為教學用虛擬內容。</p>
-      ${licLine()}${signBlock(rec.date, rec.aud)}`;
+      ${licLine()}${signBlock(rec.date, [rec.audKey], [rec.meKey])}`;
   }
 
   function finalReport() {
@@ -530,7 +535,7 @@
         <li>證書有效期 3 年；發證後每年監督稽核，第 3 年重新驗證。</li>
         <li>稽核以抽樣方式進行，未發現不符合不代表不存在；受稽方仍應持續自我查核。</li></ul>
       <p class="muted sm">本報告為教學用模擬內容，情境、公司與人物皆為虛擬，不代表任何實際驗證結果。</p>
-      ${licLine()}${signBlock(today(), auds)}`;
+      ${licLine()}${signBlock(today(), done.length ? [...new Set(done.map(x => x.r.audKey))] : [S.player.aud], done.length ? [...new Set(done.map(x => x.r.meKey))] : [S.player.sex])}`;
   }
 
   function openReport(html, unit) {
@@ -585,7 +590,7 @@
   }
   function renderMap() {
     const next = UNITS.find(u => !S.results[u.id]);
-    const parts = [`<svg viewBox="0 0 1000 560" role="img" aria-label="智聯科技 7 樓樓層圖" font-family="Noto Sans TC, Microsoft JhengHei, sans-serif">
+    const parts = [`<svg viewBox="0 0 1000 560" role="img" aria-label="智聯科技辦公室平面圖" font-family="Noto Sans TC, Microsoft JhengHei, sans-serif">
       <rect width="1000" height="560" fill="#eef2f8"/><rect x="10" y="218" width="980" height="74" fill="#dfe6f1"/>
       <path class="flow" d="M30 255 H970" stroke="#c3cee0" stroke-width="3" fill="none"/>
       <text x="500" y="262" text-anchor="middle" font-size="17" fill="#7b869b" letter-spacing="10">走道　·　電梯與大廳 →</text>`];
