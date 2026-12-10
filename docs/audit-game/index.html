@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AIMS 稽核模擬｜ISO 42001 線上課程</title>
+<meta name="description" content="ISO/IEC 42001 稽核互動模擬遊戲：你是受稽方，陪稽核員走遍會議室、研發部與機房，每個流程當場判定稽核結果並產生報告。">
+<link rel="icon" href="img/aud_fair_face.webp">
+<script src="../assets/js/license.js"></script>
+<link rel="stylesheet" href="../assets/css/style.css">
+<link rel="stylesheet" href="game.css">
+</head>
+<body class="game">
+<header class="topbar">
+  <a class="logo" href="../index.html">ISO <span>42001</span> 線上課程</a>
+  <nav>
+    <a href="../index.html">首頁</a>
+    <a href="../text/ch00.html">文字教材</a>
+    <a href="../video.html">互動影音</a>
+    <a class="active" href="index.html">稽核模擬</a>
+    <a href="../quiz.html">課後測驗</a>
+  </nav>
+</header>
+
+<main class="g-wrap">
+
+  <!-- 一、開始畫面：選角色 -->
+  <section id="scrStart" class="g-screen">
+    <div class="g-hero">
+      <div>
+        <span class="g-tag">ISO/IEC 42001:2023　第二階段驗證稽核模擬</span>
+        <h1>AIMS 稽核大作戰：智聯科技 DocuMind</h1>
+        <p>你是 <b>智聯科技的 AIMS 管理代表</b>。今天驗證機構的稽核員要來做第二階段稽核，輔導顧問 <b>Allan</b> 和 AI 小助理 <b>阿拉蕾</b> 會陪在你身邊——但稽核員問的問題，得由你自己回答。</p>
+        <p>帶著稽核員走過會議室、風控室、研發部、機房…… 回答提問、帶他看證據、拖拉配對、在現場搶先指出問題。<b>每個流程稽核完，稽核員會當場判定結果並開出稽核報告。</b></p>
+      </div>
+      <div class="g-hero-art" aria-hidden="true">
+        <img src="../assets/img/allan_full.webp" alt="" class="h-allan">
+        <img src="../assets/img/arale_full.webp" alt="" class="h-arale">
+      </div>
+    </div>
+
+    <div class="g-choose">
+      <div class="card">
+        <h3>① 你是誰？</h3>
+        <div class="g-picks two" id="pickMe"></div>
+      </div>
+      <div class="card">
+        <h3>② 今天來的稽核員是？</h3>
+        <div class="g-picks three" id="pickAud"></div>
+        <p class="muted sm">三位稽核員的<b>判定標準完全一樣</b>（依條文與客觀證據），差別在個性，以及給你的提示次數、容錯次數與現場巡視時間。</p>
+      </div>
+    </div>
+    <div class="g-startbar"><button class="btn" id="btnStart" type="button" disabled>請先選擇角色與稽核員</button></div>
+
+    <div class="g-rules">
+      <div class="card"><h3>🎯 怎麼玩</h3><ul>
+        <li><b>問答選擇</b>：選出你要給稽核員的回應，他可能繼續追問。</li>
+        <li><b>現場指認</b>：在場景圖上點選能當證據的物件。</li>
+        <li><b>配合題拖拉</b>：把證據卡拖到對應的要求，或排出正確流程。</li>
+        <li><b>勾選清單</b>：挑出該提出的證據。</li>
+        <li><b>現場巡視</b>：在稽核員走到之前，搶先指出現場的問題。</li>
+        <li>卡關時可以<b>偷問 Allan 顧問</b>；每題結束他會講評。</li></ul></div>
+      <div class="card"><h3>⚖️ 稽核結果怎麼判</h3>
+        <p><span class="chip C">無稽核發現</span> 證據充分有效</p>
+        <p><span class="chip OFI">建議項目</span> 已符合，可以做得更好</p>
+        <p><span class="chip OBS">觀察項目</span> 目前符合，但有潛在風險</p>
+        <p><span class="chip MIN">次要缺失</span> 個別、偶發的未符合</p>
+        <p><span class="chip MAJ">重大缺失</span> 完全未實施或系統性失效</p>
+        <p class="muted sm">每個流程的結論取最嚴重的等級；同一流程累計 3 項以上次要缺失，視為系統性失效，升級為重大缺失。</p></div>
+      <div class="card"><h3>🗺️ 稽核範圍</h3>
+        <p>8 個流程單元，涵蓋 ISO/IEC 42001 條文 4–10（27 項要求）與附錄 A 全部 38 項控制措施。</p>
+        <p class="muted sm">情境、公司與人物皆為虛擬；條文摘要僅供教學，原義以 ISO/IEC 42001:2023 英文版為準。作答進度只存在你的瀏覽器。</p></div>
+    </div>
+  </section>
+
+  <!-- 二、樓層地圖 -->
+  <section id="scrMap" class="g-screen" hidden>
+    <div class="g-maphead">
+      <div>
+        <h2>智聯科技 7F｜選擇要稽核的流程</h2>
+        <p class="muted">建議依編號進行。全部稽核完後，召開 <b>結束會議</b> 看總報告與驗證推薦結論。</p>
+        <div class="g-who-bar" id="mapWho"></div>
+      </div>
+      <div class="g-mapbtns">
+        <button class="btn" id="btnFinal" type="button">📋 結束會議（總報告）</button>
+        <button class="btn soft" id="btnRole" type="button">👥 更換角色／稽核員</button>
+        <button class="btn soft" id="btnReset" type="button">↺ 全部重來</button>
+      </div>
+    </div>
+    <div id="mapBox" class="g-map"></div>
+    <div id="mapList" class="g-maplist"></div>
+  </section>
+
+  <!-- 三、稽核現場 -->
+  <section id="scrPlay" class="g-screen" hidden>
+    <div class="g-playhead">
+      <button class="btn soft sm" id="btnBack" type="button">← 樓層圖</button>
+      <div class="g-ptitle"><b id="uTitle"></b><span id="uPlace" class="muted"></span></div>
+      <div class="g-note" id="uNote" title="稽核員的筆記：本流程目前的發現"></div>
+      <button class="btn soft sm" id="btnSfx" type="button" title="音效開關">🔔</button>
+      <button class="btn soft sm" id="btnTts" type="button" title="角色配音">🔊 配音</button>
+    </div>
+    <div class="g-steps" id="uSteps"></div>
+    <div class="g-stage" id="stage">
+      <div class="g-scene" id="scene"></div>
+      <img class="g-aud" id="audSprite" src="img/aud_fair.webp" alt="稽核員">
+      <div class="g-you" id="youSprite"><img src="img/me_m.webp" alt="你"><span>你</span></div>
+      <div class="g-allan" id="allanSprite"><img src="../assets/img/allan_full.webp" alt="Allan 顧問"><span>顧問</span></div>
+      <img class="g-arale" id="araleSprite" src="../assets/img/arale.webp" alt="AI 小助理阿拉蕾">
+      <div class="g-timer" id="timer" hidden><i></i></div>
+      <div class="g-toast" id="toast" hidden></div>
+    </div>
+    <div class="g-dialog A" id="dialog" role="status" aria-live="polite">
+      <img class="g-face" id="dFace" alt="">
+      <div class="g-dbody"><div class="g-who" id="dWho"></div><div class="g-txt" id="dTxt"></div></div>
+      <button class="btn sm" id="dNext" type="button">繼續 ▶</button>
+    </div>
+    <div class="g-act" id="act"></div>
+  </section>
+</main>
+
+<!-- 稽核報告 -->
+<div class="g-modal" id="modal" hidden>
+  <div class="g-report" id="report" role="dialog" aria-label="稽核報告"></div>
+</div>
+
+<footer class="site"><div>ISO/IEC 42001:2023 人工智慧管理系統線上課程｜AIMS 稽核模擬（情境、公司與人物皆為虛擬）</div><div class="credit">教材規劃製作：Allan Lo顧問（<a href="http://www.123hi.org" target="_blank" rel="noopener">www.123hi.org</a>）・2026 年 10 月<br>Copyright © 2026 Allan Lo. All rights reserved.</div></footer>
+
+<script src="../assets/js/chapters.js"></script>
+<script src="js/reqs.js"></script>
+<script src="js/cast.js"></script>
+<script src="units/u1.js"></script>
+<script src="units/u2.js"></script>
+<script src="units/u3.js"></script>
+<script src="units/u4.js"></script>
+<script src="units/u5.js"></script>
+<script src="units/u6.js"></script>
+<script src="units/u7.js"></script>
+<script src="units/u8.js"></script>
+<script src="js/engine.js"></script>
+<div id="unzip-hint" style="display:none;margin:40px auto;max-width:720px;padding:24px 28px;border:3px solid #c8323c;border-radius:14px;background:#fff4f4;color:#1b2430;font:18px/1.8 'Microsoft JhengHei','PingFang TC',sans-serif">
+  <b style="font-size:22px;color:#c8323c">⚠ 請先解壓縮再開啟</b><br>
+  目前網頁是直接從 zip 壓縮檔中開啟，樣式、圖片與程式檔沒有一起解出來，所以無法正常顯示。<br>
+  請在 zip 檔上按右鍵 →「<b>全部解壓縮…</b>」，再到解壓縮後的資料夾中開啟 <b>index.html</b>。
+</div>
+<script>if (!window.COURSE || !window.AUDIT_GAME) { var h = document.getElementById('unzip-hint'); h.style.display = 'block'; document.body.insertBefore(h, document.body.firstChild); }</script>
+</body>
+</html>

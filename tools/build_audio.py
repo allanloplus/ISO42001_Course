@@ -22,7 +22,7 @@ import edge_tts.communicate as _comm
 # 雲端環境經由代理連線時，使用系統 CA bundle
 _CA = os.environ.get("SSL_CERT_FILE") or "/root/.ccr/ca-bundle.crt"
 if os.path.exists(_CA):
-    _comm._SSL_CTX = ssl.create_default_context(cafile=_CA)
+    _comm._SSL_CTX = _comm.SSL_CTX = ssl.create_default_context(cafile=_CA)  # 新舊版 edge-tts 的名稱不同
 
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "content" / "video"

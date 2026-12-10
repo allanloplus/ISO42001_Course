@@ -88,6 +88,7 @@ PAGE = """<!doctype html>
     <a href="../index.html">首頁</a>
     <a class="active" href="ch00.html">文字教材</a>
     <a href="../video.html?ch={id}">互動影音</a>
+    <a href="../audit-game/index.html">稽核模擬</a>
     <a href="../quiz.html">課後測驗</a>
   </nav>
 </header>
