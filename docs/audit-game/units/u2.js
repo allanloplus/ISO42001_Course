@@ -17,7 +17,7 @@
   <rect y="402" width="960" height="138" fill="url(#u2-floor)"/>
   <rect y="394" width="960" height="10" fill="#b4c2d2"/>
   <g stroke="#93a2b8" stroke-width="2" opacity=".45"><line x1="0" y1="446" x2="960" y2="446"/><line x1="0" y1="492" x2="960" y2="492"/><line x1="240" y1="404" x2="200" y2="540"/><line x1="480" y1="404" x2="480" y2="540"/><line x1="720" y1="404" x2="760" y2="540"/></g>
-  <text x="480" y="24" text-anchor="middle" font-size="13" fill="#8a96ab" letter-spacing="6">智聯科技　6F　風控室</text>
+  <text x="480" y="24" text-anchor="middle" font-size="13" fill="#8a96ab" letter-spacing="6">艾倫普拉斯科技　6F　風控室</text>
 
   <!-- 標語布條 -->
   <g data-hot="slogan" data-label="牆上的標語布條">

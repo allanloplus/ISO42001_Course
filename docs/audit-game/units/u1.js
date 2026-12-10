@@ -17,7 +17,7 @@
   <rect y="402" width="960" height="138" fill="url(#u1-floor)"/>
   <rect y="394" width="960" height="10" fill="#c3cfe2"/>
   <g stroke="#b99a6c" stroke-width="2" opacity=".45"><line x1="0" y1="446" x2="960" y2="446"/><line x1="0" y1="492" x2="960" y2="492"/></g>
-  <text x="480" y="26" text-anchor="middle" font-size="13" fill="#8a96ab" letter-spacing="6">智聯科技　6F　大會議室</text>
+  <text x="480" y="26" text-anchor="middle" font-size="13" fill="#8a96ab" letter-spacing="6">艾倫普拉斯科技　6F　大會議室</text>
 
   <!-- 窗外街景 -->
   <rect x="24" y="48" width="170" height="160" rx="6" fill="url(#u1-sky)" stroke="#8494ad" stroke-width="6"/>
@@ -118,16 +118,16 @@
   intro: [
     { s: "A", t: "各位早安，我是驗證機構的主導稽核員{aud}。今天進行 ISO/IEC 42001 第二階段驗證稽核。", hot: "screen" },
     { s: "A", t: "稽核採抽樣方式：我會問問題、看紀錄、到現場觀察，一切以客觀證據為準。" },
-    { s: "U", t: "{aud}好！我是智聯科技的 AIMS 管理代表{me}，今天全程由我陪同。" },
+    { s: "U", t: "{aud}好！我是艾倫普拉斯科技的 AIMS 管理代表{me}，今天全程由我陪同。" },
     { s: "K", t: "我是輔導顧問 Allan，今天只陪同、不代答。{me}，平常怎麼做就怎麼講，證據拿出來就對了。" },
-    { s: "R", t: "んちゃ～我是智聯的 AI 小助理阿拉蕾！我負責遞文件跟加油打氣，答案要{me}自己講喔！" },
+    { s: "R", t: "んちゃ～我是艾倫普拉斯的 AI 小助理阿拉蕾！我負責遞文件跟加油打氣，答案要{me}自己講喔！" },
     { s: "A", t: "好，那就開始。先看地基：組織全景、範圍、領導與 AI 政策。" }
   ],
   steps: [
     {
       type: "choice", title: "AIMS 範圍與 AI 角色", req: ["4.3", "4.1"], hot: "cabinet",
       ask: [
-        { s: "A", t: "先請你說明這次要驗證的 AIMS 範圍，還有智聯在各個 AI 系統裡扮演什麼角色。範圍要有文件喔。" }
+        { s: "A", t: "先請你說明這次要驗證的 AIMS 範圍，還有艾倫普拉斯在各個 AI 系統裡扮演什麼角色。範圍要有文件喔。" }
       ],
       prompt: "你要怎麼說明範圍與角色？",
       hint: "4.3 的範圍要「文件化」；4.1 要「決定」組織在 AI 系統中的角色。想想看：你們也在用別人家的 AI。",

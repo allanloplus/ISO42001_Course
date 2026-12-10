@@ -17,7 +17,7 @@
   <rect y="402" width="960" height="138" fill="url(#u8-floor)"/>
   <rect y="394" width="960" height="10" fill="#c9bedb"/>
   <g stroke="#b09a76" stroke-width="2" opacity=".45"><line x1="0" y1="446" x2="960" y2="446"/><line x1="0" y1="492" x2="960" y2="492"/></g>
-  <text x="480" y="24" text-anchor="middle" font-size="13" fill="#9a8db3" letter-spacing="6">智聯科技　6F　品保室</text>
+  <text x="480" y="24" text-anchor="middle" font-size="13" fill="#9a8db3" letter-spacing="6">艾倫普拉斯科技　6F　品保室</text>
 
   <!-- KPI 儀表板 -->
   <g data-hot="dashboard" data-label="KPI 儀表板：AIMS 指標與 AI 系統指標">

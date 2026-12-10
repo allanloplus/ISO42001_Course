@@ -17,7 +17,7 @@
   <rect y="402" width="960" height="138" fill="url(#u7-floor)"/>
   <rect y="394" width="960" height="10" fill="#b4c9c4"/>
   <g stroke="#8d9fb8" stroke-width="2" opacity=".45"><line x1="0" y1="446" x2="960" y2="446"/><line x1="0" y1="492" x2="960" y2="492"/><line x1="240" y1="402" x2="200" y2="540"/><line x1="480" y1="402" x2="480" y2="540"/><line x1="720" y1="402" x2="760" y2="540"/></g>
-  <text x="480" y="24" text-anchor="middle" font-size="13" fill="#7d9a94" letter-spacing="6">智聯科技　5F　客戶成功中心</text>
+  <text x="480" y="24" text-anchor="middle" font-size="13" fill="#7d9a94" letter-spacing="6">艾倫普拉斯科技　5F　客戶成功中心</text>
 
   <!-- DocuMind 產品畫面 -->
   <g data-hot="product" data-label="DocuMind 產品畫面：擷取結果頁">
@@ -510,7 +510,7 @@
       hint: "誰決定個資處理的目的，誰就是控制者；依指示處理的是處理者；被處理者再委託的是次處理者。稽核員不替任何人背書。",
       items: [
         { id: "a", text: "企業客戶（合約簽署方）" },
-        { id: "b", text: "智聯科技" },
+        { id: "b", text: "艾倫普拉斯科技" },
         { id: "c", text: "雲語 AI" },
         { id: "d", text: "客戶端的複核人員" },
         { id: "e", text: "公有雲業者" },

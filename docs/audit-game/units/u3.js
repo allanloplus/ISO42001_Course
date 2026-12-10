@@ -17,7 +17,7 @@
   <rect y="402" width="960" height="138" fill="url(#u3-floor)"/>
   <rect y="394" width="960" height="10" fill="#7d5b3a"/>
   <g stroke="#7d5b3a" stroke-width="2" opacity=".4"><line x1="0" y1="446" x2="960" y2="446"/><line x1="0" y1="492" x2="960" y2="492"/><line x1="160" y1="404" x2="120" y2="446"/><line x1="420" y1="446" x2="400" y2="492"/><line x1="640" y1="404" x2="660" y2="446"/></g>
-  <text x="480" y="24" text-anchor="middle" font-size="13" fill="#9a8c74" letter-spacing="6">智聯科技　6F　法遵室</text>
+  <text x="480" y="24" text-anchor="middle" font-size="13" fill="#9a8c74" letter-spacing="6">艾倫普拉斯科技　6F　法遵室</text>
 
   <!-- 衝擊評鑑報告書架 -->
   <g data-hot="shelf" data-label="衝擊評鑑報告書架">
@@ -263,7 +263,7 @@
         { text: "隱私：文件裡的個資會傳給雲語 AI（次處理者）做摘要", correct: true },
         { text: "透明性：當事人不知道文件經過 AI 處理，發現錯誤時要有更正管道", correct: true },
         { text: "正面衝擊：文件處理時間縮短，申請人可以更快得到審核結果", correct: true },
-        { text: "擷取錯誤讓智聯被客戶求償、商譽受損的金額估算", correct: false },
+        { text: "擷取錯誤讓艾倫普拉斯被客戶求償、商譽受損的金額估算", correct: false },
         { text: "只評估付費的企業客戶；客戶的客戶不是我們的使用者，不必列入", correct: false }
       ],
       grading: [[7, "C"], [6, "OFI"], [5, "OBS"], [0, "MIN"]],

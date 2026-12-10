@@ -17,7 +17,7 @@
   <rect y="402" width="960" height="138" fill="url(#u4-floor)"/>
   <rect y="394" width="960" height="10" fill="#d8c3a5"/>
   <g stroke="#8fa6c0" stroke-width="2" opacity=".45"><line x1="0" y1="448" x2="960" y2="448"/><line x1="0" y1="494" x2="960" y2="494"/><line x1="240" y1="402" x2="200" y2="540"/><line x1="480" y1="402" x2="480" y2="540"/><line x1="720" y1="402" x2="760" y2="540"/></g>
-  <text x="480" y="26" text-anchor="middle" font-size="13" fill="#a08c6e" letter-spacing="6">智聯科技　6F　人資行政區</text>
+  <text x="480" y="26" text-anchor="middle" font-size="13" fill="#a08c6e" letter-spacing="6">艾倫普拉斯科技　6F　人資行政區</text>
 
   <!-- AI 職能矩陣看板 -->
   <g data-hot="matrix" data-label="AI 職能矩陣看板">

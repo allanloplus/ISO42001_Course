@@ -17,7 +17,7 @@
   <rect y="402" width="960" height="138" fill="url(#u6-floor)"/>
   <rect y="394" width="960" height="10" fill="#8f9db4"/>
   <g stroke="#8494ad" stroke-width="2" opacity=".5"><line x1="0" y1="446" x2="960" y2="446"/><line x1="0" y1="492" x2="960" y2="492"/><line x1="120" y1="402" x2="60" y2="540"/><line x1="300" y1="402" x2="270" y2="540"/><line x1="480" y1="402" x2="480" y2="540"/><line x1="660" y1="402" x2="690" y2="540"/><line x1="840" y1="402" x2="900" y2="540"/></g>
-  <text x="480" y="24" text-anchor="middle" font-size="13" fill="#7b889e" letter-spacing="6">智聯科技　B1　機房與維運監控中心</text>
+  <text x="480" y="24" text-anchor="middle" font-size="13" fill="#7b889e" letter-spacing="6">艾倫普拉斯科技　B1　機房與維運監控中心</text>
 
   <!-- 天花板線槽與資料流 -->
   <rect x="210" y="30" width="440" height="6" rx="3" fill="#9aa6bc"/>

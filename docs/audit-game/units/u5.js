@@ -17,7 +17,7 @@
   <rect y="402" width="960" height="138" fill="url(#u5-floor)"/>
   <rect y="394" width="960" height="10" fill="#9aa6bc"/>
   <g stroke="#a3adbf" stroke-width="2" opacity=".5"><line x1="0" y1="446" x2="960" y2="446"/><line x1="0" y1="492" x2="960" y2="492"/><line x1="240" y1="404" x2="200" y2="540"/><line x1="480" y1="404" x2="480" y2="540"/><line x1="720" y1="404" x2="760" y2="540"/></g>
-  <text x="480" y="20" text-anchor="middle" font-size="13" fill="#8a96ab" letter-spacing="6">智聯科技　6F　研發部</text>
+  <text x="480" y="20" text-anchor="middle" font-size="13" fill="#8a96ab" letter-spacing="6">艾倫普拉斯科技　6F　研發部</text>
 
   <!-- 開發流程圖牆 -->
   <rect x="14" y="28" width="932" height="188" rx="8" fill="url(#u5-board)" stroke="#9aa6bc" stroke-width="4"/>

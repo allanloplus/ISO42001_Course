@@ -474,7 +474,7 @@
     return `
       <div class="g-rhead"><div><h2>流程稽核報告</h2><div class="muted">單元 ${u.no}｜${esc(u.title)}</div></div><div class="g-rno">報告編號 AIMS-S2-U${u.no}-${rec.date.replace(/-/g, "")}</div></div>
       <table class="meta">
-        <tr><td>受稽組織</td><td>智聯科技股份有限公司（虛擬）</td><td>稽核類型</td><td>ISO/IEC 42001:2023 第二階段驗證稽核</td></tr>
+        <tr><td>受稽組織</td><td>艾倫普拉斯科技股份有限公司（虛擬）</td><td>稽核類型</td><td>ISO/IEC 42001:2023 第二階段驗證稽核</td></tr>
         <tr><td>稽核地點</td><td>${esc(u.place)}</td><td>稽核日期</td><td>${esc(rec.date)}</td></tr>
         <tr><td>主導稽核員</td><td>${esc(rec.aud)}</td><td>受稽人員</td><td>${esc(rec.me)}（${esc(playerTitle())}）；陪同：Allan Lo 顧問</td></tr>
         <tr><td>稽核準則</td><td colspan="3">${clause.length ? `條文 ${esc(clause.join("、"))}` : ""}${clause.length && annex.length ? "；" : ""}${annex.length ? `附錄 A 控制措施 ${esc(annex.join("、"))}` : ""}</td></tr>
@@ -517,7 +517,7 @@
     return `
       <div class="g-rhead"><div><h2>結束會議｜第二階段稽核總報告</h2><div class="muted">ISO/IEC 42001:2023 人工智慧管理系統</div></div><div class="g-rno">報告編號 AIMS-S2-${today().replace(/-/g, "")}</div></div>
       <table class="meta">
-        <tr><td>受稽組織</td><td>智聯科技股份有限公司（虛擬）</td><td>驗證範圍</td><td>DocuMind AI 文件智慧處理 SaaS 之設計、開發、提供與維運</td></tr>
+        <tr><td>受稽組織</td><td>艾倫普拉斯科技股份有限公司（虛擬）</td><td>驗證範圍</td><td>DocuMind AI 文件智慧處理 SaaS 之設計、開發、提供與維運</td></tr>
         <tr><td>主導稽核員</td><td>${esc(auds)}</td><td>受稽方代表</td><td>${esc(mes)}（${esc(playerTitle())}）；輔導顧問：Allan Lo</td></tr>
         <tr><td>報告日期</td><td>${today()}</td><td>已查核要求</td><td>${covered.size}／${Object.keys(REQS).length} 項（條文 4–10 共 27 項、附錄 A 控制措施 38 項）</td></tr>
       </table>
@@ -590,7 +590,7 @@
   }
   function renderMap() {
     const next = UNITS.find(u => !S.results[u.id]);
-    const parts = [`<svg viewBox="0 0 1000 560" role="img" aria-label="智聯科技辦公室平面圖" font-family="Noto Sans TC, Microsoft JhengHei, sans-serif">
+    const parts = [`<svg viewBox="0 0 1000 560" role="img" aria-label="艾倫普拉斯科技辦公室平面圖" font-family="Noto Sans TC, Microsoft JhengHei, sans-serif">
       <rect width="1000" height="560" fill="#eef2f8"/><rect x="10" y="218" width="980" height="74" fill="#dfe6f1"/>
       <path class="flow" d="M30 255 H970" stroke="#c3cee0" stroke-width="3" fill="none"/>
       <text x="500" y="262" text-anchor="middle" font-size="17" fill="#7b869b" letter-spacing="10">走道　·　電梯與大廳 →</text>`];
